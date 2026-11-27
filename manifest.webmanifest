@@ -5,7 +5,7 @@
   "description": "精巧線上碼錶，支援毫秒與同步迷你視窗",
   "lang": "zh-Hant",
   "start_url": "./index.html",
-  "scope": "./index.html",
+  "scope": "/html-stopwatch/",
   "display": "standalone",
   "background_color": "#101820",
   "theme_color": "#101820",

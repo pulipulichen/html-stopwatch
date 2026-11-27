@@ -61,7 +61,7 @@ test('narrow layout, overflow-only marquee, manifest and no offline cache',async
  await expect.poll(()=>page.locator('#title-track').evaluate(el=>el.getAnimations().length)).toBe(0);
  const manifest=await page.evaluate(async()=> (await fetch('./manifest.webmanifest')).json());
  expect(manifest.start_url).toBe('./index.html');
- expect(manifest.scope).toBe('./index.html');
+ expect(manifest.scope).toBe('/html-stopwatch/');
  expect(manifest.display).toBe('standalone');
  for(const icon of manifest.icons){const response=await page.request.get(icon.src);expect(response.ok()).toBe(true);}
  expect(await page.evaluate(()=>navigator.serviceWorker.getRegistrations().then(r=>r.length))).toBe(0);
