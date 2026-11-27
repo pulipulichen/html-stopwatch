@@ -24,6 +24,9 @@ test('keyboard, editing, compact title, popup synchronization and clipboard',asy
  await expect(page).toHaveTitle(/ - Meeting$/);
  const [popup]=await Promise.all([page.waitForEvent('popup'),page.locator('#popup').click()]);
  await popup.waitForLoadState();
+ const popupUrl=new URL(popup.url());
+ expect(popupUrl.pathname).toMatch(/\/index\.html$/);
+ expect(popupUrl.searchParams.get('mini')).toBe('1');
  await expect(popup.locator('#title-text')).toHaveText('Meeting');
  await popup.locator('#reset').click();
  await expect(page.locator('#timer')).toHaveText('00:00:00.000');
@@ -57,7 +60,9 @@ test('narrow layout, overflow-only marquee, manifest and no offline cache',async
  await expect(page.locator('#title-text')).toHaveText('Short');
  await expect.poll(()=>page.locator('#title-track').evaluate(el=>el.getAnimations().length)).toBe(0);
  const manifest=await page.evaluate(async()=> (await fetch('./manifest.webmanifest')).json());
- expect(manifest.start_url).toBe('./');expect(manifest.display).toBe('standalone');
+ expect(manifest.start_url).toBe('./index.html');
+ expect(manifest.scope).toBe('./index.html');
+ expect(manifest.display).toBe('standalone');
  for(const icon of manifest.icons){const response=await page.request.get(icon.src);expect(response.ok()).toBe(true);}
  expect(await page.evaluate(()=>navigator.serviceWorker.getRegistrations().then(r=>r.length))).toBe(0);
  expect(await page.evaluate(()=>caches.keys())).toEqual([]);

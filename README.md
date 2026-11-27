@@ -47,7 +47,7 @@
 
 ## PWA 與網路
 
-提供 manifest、192/512 px PNG 圖示與 standalone 模式。安裝功能取決於瀏覽器及其安裝政策；iOS 可使用 Safari「加入主畫面」。
+提供 manifest、192/512 px PNG 圖示與 standalone 模式。`start_url` 與 `scope` 都限定為 `./index.html`，避免將同目錄其他頁面納入安裝式應用程式；迷你視窗以同一文件的 `?mini=1` 開啟，因此仍在 PWA scope 內。安裝功能取決於瀏覽器及其安裝政策；iOS 可使用 Safari「加入主畫面」。
 
 不註冊 Service Worker、不建立 Cache Storage、不提供離線 HTML 或資源快取。載入需要網路；一般瀏覽器 HTTP 快取仍由瀏覽器管理。
 

@@ -166,7 +166,7 @@ $('copy').onclick=async()=>{
 };
 $('popup').onclick=()=>{
   if(popup && !popup.closed){popup.focus();return;}
-  const url=new URL('./',location.href);url.searchParams.set('mini','1');
+  const url=new URL('./index.html',location.href);url.searchParams.set('mini','1');
   const range=document.createRange();
   range.selectNodeContents($('timer'));
   const timerTextWidth=range.getBoundingClientRect().width;
